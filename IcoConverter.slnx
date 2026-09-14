@@ -4,7 +4,10 @@
     <Platform Name="x64" />
   </Configurations>
   <Folder Name="/src/">
-    <Project Path="src/IcoConverter.App/IcoConverter.App.csproj" />
+    <Project Path="src/IcoConverter.App/IcoConverter.App.csproj">
+      <BuildType Solution="Debug|Any CPU" Project="Release" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/IcoConverter.Tests/IcoConverter.Tests.csproj">
