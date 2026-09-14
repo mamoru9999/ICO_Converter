@@ -745,14 +745,6 @@
 
                 <!-- Right: Action Buttons -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <!-- Open Destination Folder (Available after conversion) -->
-                    <Button Style="{StaticResource ModernButton}"
-                            Content="Open Output Folder"
-                            ToolTip="Open folder containing converted .ICO files in Explorer"
-                            Command="{Binding OpenLastOutputFolderCommand}"
-                            Visibility="{Binding HasLastOutputFolder, Converter={StaticResource BoolToVisConverter}}"
-                            Margin="0,0,14,0"/>
-
                     <Button Style="{StaticResource ModernButton}"
                             Content="Cancel"
                             Command="{Binding CancelCommand}"

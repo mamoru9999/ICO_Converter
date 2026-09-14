@@ -97,28 +97,6 @@ public class MainViewModelTests
     }
 
     [Fact]
-    public async Task ConvertAll_WhenSuccessful_SetsHasLastOutputFolderTrue()
-    {
-        var mockService = new MockConversionService
-        {
-            OnConvert = item => new ConversionResult(true, @"C:\Test\Out\icon.ico", null)
-        };
-
-        var vm = new MainViewModel(mockService);
-        var item = new ConversionItem(@"C:\Test\In\file.png");
-        vm.Items.Add(item);
-
-        vm.ConvertAllCommand.Execute(null);
-        while (vm.IsConverting)
-        {
-            await Task.Delay(10);
-        }
-
-        Assert.True(vm.HasLastOutputFolder);
-        Assert.Equal(@"C:\Test\In", vm.LastOutputFolder);
-    }
-
-    [Fact]
     public void Commands_WhenConverting_AreDisabled()
     {
         var mockService = new MockConversionService();

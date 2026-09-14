@@ -1,6 +1,8 @@
 ## Build and output directories
 [Bb]in/
 [Oo]bj/
+[Pp]ublish/
+publish/
 [Ll]og/
 [Ll]ogs/
 .vs/

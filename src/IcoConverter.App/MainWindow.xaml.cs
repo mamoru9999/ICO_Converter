@@ -26,6 +26,7 @@ public partial class MainWindow : Window
         _highlightDropZoneBorderBrush = (Brush)FindResource("BrushAccent");
         _defaultDropZoneBg = (Brush)FindResource("BrushBgDropZone");
         _highlightDropZoneBg = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#172033"));
+        _highlightDropZoneBg.Freeze();
     }
 
     private void Window_DragOver(object sender, DragEventArgs e)

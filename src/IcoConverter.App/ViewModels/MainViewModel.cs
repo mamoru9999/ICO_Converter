@@ -85,23 +85,6 @@ public class MainViewModel : INotifyPropertyChanged
         }
     }
 
-    private string? _lastOutputFolder;
-    public string? LastOutputFolder
-    {
-        get => _lastOutputFolder;
-        set
-        {
-            if (_lastOutputFolder != value)
-            {
-                _lastOutputFolder = value;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(HasLastOutputFolder));
-            }
-        }
-    }
-
-    public bool HasLastOutputFolder => !string.IsNullOrEmpty(LastOutputFolder) && !IsConverting;
-
     public bool IsConverting
     {
         get => _isConverting;
@@ -112,7 +95,6 @@ public class MainViewModel : INotifyPropertyChanged
                 _isConverting = value;
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(CanConvert));
-                OnPropertyChanged(nameof(HasLastOutputFolder));
                 CommandManager.InvalidateRequerySuggested();
             }
         }
@@ -197,7 +179,6 @@ public class MainViewModel : INotifyPropertyChanged
     public ICommand ConvertAllCommand { get; }
     public ICommand CancelCommand { get; }
     public ICommand OpenItemFolderCommand { get; }
-    public ICommand OpenLastOutputFolderCommand { get; }
     public ICommand ApplyPresetCommand { get; }
 
     public MainViewModel(IImageConversionService conversionService)
@@ -250,13 +231,6 @@ public class MainViewModel : INotifyPropertyChanged
                 OpenInExplorer(item.OutputPath ?? item.InputPath);
             }
         });
-        OpenLastOutputFolderCommand = new RelayCommand(() =>
-        {
-            if (!string.IsNullOrEmpty(LastOutputFolder))
-            {
-                OpenInExplorer(LastOutputFolder);
-            }
-        }, () => HasLastOutputFolder);
 
         ApplyPresetCommand = new RelayCommand(param =>
         {
