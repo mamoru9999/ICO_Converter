@@ -1,0 +1,21 @@
+<Application x:Class="IcoConverter.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:IcoConverter.App"
+             xmlns:converters="clr-namespace:IcoConverter.App.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/ModernTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <converters:StatusToBrushConverter x:Key="StatusToBrushConverter"/>
+            <converters:StatusToBadgeBackgroundConverter x:Key="StatusToBadgeBgConverter"/>
+            <converters:StatusToTextConverter x:Key="StatusToTextConverter"/>
+            <converters:BooleanToVisibilityConverter x:Key="BoolToVisConverter"/>
+            <converters:CountToVisibilityConverter x:Key="CountToVisConverter"/>
+            <converters:NullToVisibilityConverter x:Key="NullToVisConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
