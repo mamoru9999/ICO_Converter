@@ -492,18 +492,11 @@ public class MainViewModel : INotifyPropertyChanged
                 StatusMessage = $"Processed {current} of {total} images ({success} succeeded, {failed} failed)";
             }
 
-            if (success > 0)
-            {
-                LastOutputFolder = settings.DestinationMode == OutputDestinationMode.CustomFolder && !string.IsNullOrWhiteSpace(settings.CustomOutputFolder)
-                    ? settings.CustomOutputFolder
-                    : (itemsToConvert.FirstOrDefault() != null ? Path.GetDirectoryName(itemsToConvert[0].InputPath) : null);
-            }
-
             if (!token.IsCancellationRequested)
             {
-                // Clean up the list, removing successful items so only failed items remain
-                var successfulItems = Items.Where(i => i.Status == ConversionStatus.Success).ToList();
-                foreach (var item in successfulItems)
+                // Clean up the list, only showing the file(s) that failed to convert
+                var nonFailedItems = Items.Where(i => i.Status != ConversionStatus.Failed).ToList();
+                foreach (var item in nonFailedItems)
                 {
                     Items.Remove(item);
                 }
@@ -527,10 +520,6 @@ public class MainViewModel : INotifyPropertyChanged
         catch (OperationCanceledException)
         {
             StatusMessage = "Conversion cancelled.";
-        }
-        catch (Exception ex)
-        {
-            StatusMessage = $"Conversion error: {ex.Message}";
         }
         finally
         {
