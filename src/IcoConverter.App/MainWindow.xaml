@@ -50,37 +50,6 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- ================= HEADER ================= -->
-        <Border Grid.Row="0"
-                Background="{StaticResource BrushBgCard}"
-                BorderBrush="{StaticResource BrushBorder}"
-                BorderThickness="0,0,0,1"
-                Padding="26,16,26,16">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="8,0,0,0">
-                    <StackPanel Orientation="Horizontal">
-                        <!-- App Icon Mark -->
-                        <Border Margin="8,8,8,8">
-                            <Image Source="/app.png" Width="42" Height="42" Stretch="Fill"/>
-                        </Border>
-                        <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Windows ICO Converter"
-                                       FontSize="22"
-                                       FontWeight="Bold"
-                                       Foreground="{StaticResource BrushTextPrimary}" FontFamily="Segoe UI Semibold" Margin="8,0,0,0"/>
-                        </StackPanel>
-                    </StackPanel>
-                </StackPanel>
-
-                <!-- Supported Formats Badges -->
-            </Grid>
-        </Border>
-
         <!-- ================= MAIN CONTENT ================= -->
         <Grid Grid.Row="1" Margin="22,18">
             <Grid.ColumnDefinitions>
@@ -141,7 +110,7 @@
                                            HorizontalAlignment="Left"
                                            TextWrapping="Wrap"
                                            Margin="0,0,0,20" FontFamily="Segoe UI Semilight"/>
-                                    </StackPanel>
+                                        </StackPanel>
                                 </Border>
 
                                 <!-- Pro Tips Box -->
@@ -150,14 +119,14 @@
                                     <StackPanel>
                                         <TextBlock Text=" Why multi-resolution .ico?"
                                                    FontWeight="SemiBold"
-                                                   FontSize="14"
+FontSize="14"
                                                    Foreground="#93C5FD"
                                                    Margin="0,0,0,8" FontFamily="Segoe UI Semibold"/>
                                         <TextBlock Text="• Windows automatically selects 24×24 for small views, 48×48 for medium icons, and up to 512×512 for ultra high-res displays."
                                                    FontSize="14"
                                                    Foreground="{StaticResource BrushTextSecondary}"
                                                    TextWrapping="Wrap"
-                                                   Margin="0,0,0,8" FontFamily="Segoe UI Semilight"/>
+                                          Margin="0,0,0,8" FontFamily="Segoe UI Semilight"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -634,7 +603,7 @@
                                  Maximum="100"
                                  Margin="0,8,0,0"
                                  Visibility="{Binding IsConverting, Converter={StaticResource BoolToVisConverter}}"/>
-                </StackPanel>
+                        </StackPanel>
 
                 <!-- Right: Action Buttons -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
