@@ -5,20 +5,20 @@ namespace IcoConverter.App;
 
 public class EnumToBoolConverter : IValueConverter
 {
-    public static readonly EnumToBoolConverter Instance = new();
+  public static readonly EnumToBoolConverter Instance = new();
 
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        if (value == null || parameter == null) return false;
-        return value.Equals(parameter);
-    }
+  public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+  {
+    if (value == null || parameter == null) return false;
+    return value.Equals(parameter);
+  }
 
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+  public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+  {
+    if (value is bool b && b && parameter != null)
     {
-        if (value is bool b && b && parameter != null)
-        {
-            return parameter;
-        }
-        return Binding.DoNothing;
+      return parameter;
     }
+    return Binding.DoNothing;
+  }
 }

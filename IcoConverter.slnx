@@ -11,6 +11,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/IcoConverter.Tests/IcoConverter.Tests.csproj">
+      <BuildType Solution="Release|x64" Project="Debug" />
       <Platform Solution="*|x64" Project="x64" />
     </Project>
   </Folder>

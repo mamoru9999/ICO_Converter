@@ -1,5 +1,5 @@
-using System.Windows.Media.Imaging;
 using IcoConverter.App.Models;
+using System.Windows.Media.Imaging;
 
 namespace IcoConverter.App.Services;
 
@@ -9,14 +9,14 @@ public record ConversionResult(bool Success, string? OutputPath, string? ErrorMe
 
 public interface IImageConversionService
 {
-    IReadOnlyList<string> SupportedExtensions { get; }
+  IReadOnlyList<string> SupportedExtensions { get; }
 
-    bool IsSupported(string filePath);
+  bool IsSupported(string filePath);
 
-    Task<ImageInspectionResult> InspectImageAsync(string filePath, CancellationToken cancellationToken = default);
+  Task<ImageInspectionResult> InspectImageAsync(string filePath, CancellationToken cancellationToken = default);
 
-    Task<ConversionResult> ConvertToIcoAsync(
-        ConversionItem item,
-        ConversionSettings settings,
-        CancellationToken cancellationToken = default);
+  Task<ConversionResult> ConvertToIcoAsync(
+      ConversionItem item,
+      ConversionSettings settings,
+      CancellationToken cancellationToken = default);
 }
