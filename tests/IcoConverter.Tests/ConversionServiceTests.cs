@@ -308,4 +308,55 @@ public class ConversionServiceTests : IDisposable
         Assert.False(result.Success);
         Assert.Contains("not found", result.ErrorMessage, StringComparison.OrdinalIgnoreCase);
     }
+
+    [Fact]
+    public async Task Convert_UsingItemCalculatedSizes_MultipleAndSingle_GeneratesCorrectFrames()
+    {
+        // 300x200 image -> max preset is 256
+        string pngPath = CreateTestImage("preset_test.png", 300, 200, MagickFormat.Png);
+
+        // 1. Multiple Mode: should contain 8 frames (16, 24, 32, 48, 64, 96, 128, 256)
+        var itemMultiple = new ConversionItem(pngPath)
+        {
+            OriginalWidth = 300,
+            OriginalHeight = 200,
+            IsAnalyzed = true,
+            OutputMode = ItemOutputMode.Multiple
+        };
+        var settings = new ConversionSettings
+        {
+            SelectedSizes = Array.Empty<int>(), // Use item calculated sizes
+            DestinationMode = OutputDestinationMode.SameAsSource
+        };
+
+        var resultMultiple = await _service.ConvertToIcoAsync(itemMultiple, settings);
+        Assert.True(resultMultiple.Success, resultMultiple.ErrorMessage);
+        Assert.NotNull(resultMultiple.OutputPath);
+
+        using (var collection = new MagickImageCollection(resultMultiple.OutputPath))
+        {
+            Assert.Equal(8, collection.Count);
+        }
+
+        // 2. Single Mode: should contain exactly 1 frame (256x256)
+        string pngPathSingle = CreateTestImage("preset_single.png", 300, 200, MagickFormat.Png);
+        var itemSingle = new ConversionItem(pngPathSingle)
+        {
+            OriginalWidth = 300,
+            OriginalHeight = 200,
+            IsAnalyzed = true,
+            OutputMode = ItemOutputMode.Single
+        };
+
+        var resultSingle = await _service.ConvertToIcoAsync(itemSingle, settings);
+        Assert.True(resultSingle.Success, resultSingle.ErrorMessage);
+        Assert.NotNull(resultSingle.OutputPath);
+
+        using (var collection = new MagickImageCollection(resultSingle.OutputPath))
+        {
+            Assert.Single(collection);
+            Assert.Equal(256u, collection[0].Width);
+            Assert.Equal(256u, collection[0].Height);
+        }
+    }
 }

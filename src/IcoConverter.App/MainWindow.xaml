@@ -7,8 +7,8 @@
         xmlns:models="clr-namespace:IcoConverter.App.Models"
         mc:Ignorable="d"
         Title="Windows ICO Converter"
-        Height="800" Width="1200"
-        MinHeight="640" MinWidth="920"
+        Height="820" Width="1200"
+        MinHeight="660" MinWidth="960"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource BrushBgWindow}"
         Foreground="{StaticResource BrushTextPrimary}"
@@ -42,401 +42,433 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
-            <RowDefinition Height="Auto"/>
-            <!-- Main Content -->
+            <!-- Main Content Area -->
             <RowDefinition Height="*"/>
             <!-- Footer Action Bar -->
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- ================= MAIN CONTENT ================= -->
-        <Grid Grid.Row="1" Margin="22,18">
+        <Grid Grid.Row="0" Margin="22,18,22,12">
             <Grid.ColumnDefinitions>
-                <!-- Queue & Drop Zone Column -->
+                <!-- Queue List Column -->
                 <ColumnDefinition Width="*"/>
                 <!-- Settings Column -->
                 <ColumnDefinition Width="380"/>
             </Grid.ColumnDefinitions>
 
-            <!-- LEFT: Drop Zone + Conversion Queue -->
-            <Grid Grid.Column="0" Margin="0,0,18,0">
-                <Grid.RowDefinitions>
-                    <!-- Queue List -->
-                    <RowDefinition/>
-                    <!-- Browse Buttons -->
-                    <RowDefinition  Height="Auto" MinHeight="100"/>
-                </Grid.RowDefinitions>
+            <!-- LEFT: Conversion Queue Card -->
+            <Border Grid.Column="0"
+                    x:Name="QueueBorder"
+                    Background="{StaticResource BrushBgCard}"
+                    BorderBrush="{StaticResource BrushBorder}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Margin="0,0,18,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <!-- Queue List Content -->
+                        <RowDefinition Height="*"/>
+                        <!-- Bottom Status & Progress Bar -->
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                <!-- Queue List -->
-                <Border Grid.Row="0"
-                        Background="{StaticResource BrushBgCard}"
-                        BorderBrush="{StaticResource BrushBorder}"
-                        BorderThickness="1"
-                        CornerRadius="10">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
+                    <!-- Empty State View -->
+                    <Grid Grid.Row="0"
+                          Visibility="{Binding ItemCount, Converter={StaticResource CountToVisConverter}, ConverterParameter=Invert}"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Margin="32"
+                          Cursor="Hand"
+                          MouseDown="EmptyState_MouseDown">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="ICO Converter"
+                                               FontSize="36"
+                                               Foreground="{StaticResource BrushTextPrimary}"
+                                               HorizontalAlignment="Center"
+                                               FontFamily="Segoe UI Black"
+                                               Margin="0,0,0,24"/>
 
-                        <!-- Empty State View -->
-                        <Grid Grid.Row="1"
-                              Visibility="{Binding ItemCount, Converter={StaticResource CountToVisConverter}, ConverterParameter=Invert}"
-                              HorizontalAlignment="Center"
-                              VerticalAlignment="Center"
-                              Margin="32">
-                            <StackPanel HorizontalAlignment="Center">
-                                <Border Width="68" Height="68" HorizontalAlignment="Center"
-                                        Margin="0,0,0,16">
-                                    <Image Source="/app.png" Width="64" Height="64"/>
-                                </Border >
-                                <Border Padding="16,14"
-                                        MaxWidth="460">
-                                    <StackPanel>
-                                        <TextBlock Text="Drop the image file(s) here"
-                                           FontSize="20"
-                                           FontWeight="SemiBold"
-                                           Foreground="{StaticResource BrushTextPrimary}"
-                                           HorizontalAlignment="Center" FontFamily="Segoe UI Semibold" Margin="0,0,0,6"/>
-                                        <TextBlock Text="Support format: JPG, BMP, PNG, GIF, Webp, SVG"
-                                           FontSize="14"
-                                           Foreground="{StaticResource BrushTextSecondary}"
-                                           HorizontalAlignment="Center"
-                                           Margin="0,0,0,8" FontFamily="Segoe UI Semilight"/>
-                                        <TextBlock Text="• Transparency from GIF, PNG and SVG is preserved automatically with 32-bit alpha channel."
-                                           FontSize="14"
-                                           Foreground="{StaticResource BrushTextSecondary}"
-                                           HorizontalAlignment="Left"
-                                           TextWrapping="Wrap"
-                                           Margin="0,0,0,20" FontFamily="Segoe UI Semilight"/>
-                                        </StackPanel>
-                                </Border>
-
-                                <!-- Pro Tips Box -->
-                                <Border Padding="16,14"
-                                        MaxWidth="460">
-                                    <StackPanel>
-                                        <TextBlock Text=" Why multi-resolution .ico?"
-                                                   FontWeight="SemiBold"
-FontSize="14"
-                                                   Foreground="#93C5FD"
-                                                   Margin="0,0,0,8" FontFamily="Segoe UI Semibold"/>
-                                        <TextBlock Text="• Windows automatically selects 24×24 for small views, 48×48 for medium icons, and up to 512×512 for ultra high-res displays."
-                                                   FontSize="14"
-                                                   Foreground="{StaticResource BrushTextSecondary}"
-                                                   TextWrapping="Wrap"
-                                          Margin="0,0,0,8" FontFamily="Segoe UI Semilight"/>
+                            <Border Width="96" Height="96" HorizontalAlignment="Center" Margin="0,0,0,16">
+                                <Image Width="96" Height="96" Source="/Resources/app.png"/>
+                            </Border>
+                            <Border Padding="16,16,16,16" MaxWidth="600">
+                                <StackPanel>
+                                    <TextBlock Text="Drop image file(s) or folder here"
+                                               FontSize="20"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource BrushTextPrimary}"
+                                               HorizontalAlignment="Center"
+                                               FontFamily="Segoe UI Semibold"
+                                               Margin="0,0,0,10"/>
+                                    <TextBlock Text="SUPPORTED FORMATS :"
+                                               FontSize="14"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource BrushTextPrimary}"
+                                               Margin="0,0,0,8"
+                                               FontFamily="Segoe UI Historic" HorizontalAlignment="Center"/>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,4">
+                                        <Image Width="96" Height="48" HorizontalAlignment="Center" Margin="0,0,0,0" Source="/Resources/bmp.png"/>
+                                        <Image Width="96" Height="48" HorizontalAlignment="Center" Margin="0,0,0,0" Source="/Resources/jpg.png"/>
+                                        <Image Width="96" Height="48" HorizontalAlignment="Center" Margin="0,0,0,0" Source="/Resources/gif.png"/>
                                     </StackPanel>
-                                </Border>
-                            </StackPanel>
-                        </Grid>
-
-                        <!-- Populated Queue List -->
-                        <ScrollViewer Grid.Row="1"
-                                      VerticalScrollBarVisibility="Auto"
-                                      HorizontalScrollBarVisibility="Disabled"
-                                      Visibility="{Binding ItemCount, Converter={StaticResource CountToVisConverter}}"
-                                      Padding="14" Margin="0,0,0,8">
-                            <ItemsControl ItemsSource="{Binding Items}" FontFamily="Segoe UI Semilight">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type models:ConversionItem}">
-                                        <Border Background="{StaticResource BrushBgCardSecondary}"
-                                                BorderBrush="{StaticResource BrushBorder}"
-                                                BorderThickness="1"
-                                                CornerRadius="8"
-                                                Padding="14,12"
-                                                Margin="0,0,0,10">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <!-- Thumbnail Preview -->
-                                                    <ColumnDefinition Width="Auto"/>
-                                                    <!-- Details -->
-                                                    <ColumnDefinition Width="*"/>
-                                                    <!-- Status Badge & Actions -->
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-
-                                                <!-- Thumbnail with Checkerboard background and Hover Preview Overlay -->
-                                                <Border Width="54" Height="54"
-                                                        CornerRadius="6"
-                                                        Background="{StaticResource CheckerboardBrush}"
-                                                        BorderThickness="1"
-                                                        Margin="0,0,16,0"
-                                                        ClipToBounds="True"
-                                                        Cursor="Hand"
-                                                        ToolTipService.InitialShowDelay="150"
-                                                        ToolTipService.BetweenShowDelay="0"
-                                                        ToolTipService.ShowDuration="60000"
-                                                        ToolTipService.Placement="Right"
-                                                        ToolTipService.HorizontalOffset="14">
-                                                    <Border.Style>
-                                                        <Style TargetType="Border">
-                                                            <Setter Property="BorderBrush" Value="{StaticResource BrushBorder}"/>
-                                                            <Style.Triggers>
-                                                                <Trigger Property="IsMouseOver" Value="True">
-                                                                    <Setter Property="BorderBrush" Value="{StaticResource BrushAccentHover}"/>
-                                                                </Trigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </Border.Style>
-                                                    <Border.ToolTip>
-                                                        <ToolTip Style="{StaticResource ImagePreviewToolTipStyle}">
-                                                            <StackPanel Width="Auto" MaxWidth="280">
-                                                                <!-- Header: File Name & Format Badge -->
-                                                                <Grid Margin="0,0,0,8">
-                                                                    <Grid.ColumnDefinitions>
-                                                                        <ColumnDefinition Width="*"/>
-                                                                        <ColumnDefinition Width="Auto"/>
-                                                                    </Grid.ColumnDefinitions>
-                                                                    <TextBlock Text="{Binding FileName}"
-                                                                               FontWeight="SemiBold"
-                                                                               FontSize="12"
-                                                                               Foreground="{StaticResource BrushTextPrimary}"
-                                                                               TextTrimming="CharacterEllipsis"
-                                                                               VerticalAlignment="Center"
-                                                                               MaxWidth="200"/>
-                                                                    <Border Grid.Column="1" Background="#1C2333" CornerRadius="3" Padding="5,1" Margin="6,0,0,0">
-                                                                        <TextBlock Text="{Binding Extension}"
-                                                                                   FontSize="10"
-                                                                                   FontWeight="Bold"
-                                                                                   Foreground="#60A5FA"/>
-                                                                    </Border>
-                                                                </Grid>
-
-                                                                <!-- Preview Image Area (max 256x256) with Checkerboard -->
-                                                                <Border Background="{StaticResource CheckerboardBrush}"
-                                                                        BorderBrush="{StaticResource BrushBorder}"
-                                                                        BorderThickness="1"
-                                                                        CornerRadius="6"
-                                                                        MaxWidth="256"
-                                                                        MaxHeight="256"
-                                                                        HorizontalAlignment="Center"
-                                                                        VerticalAlignment="Center"
-                                                                        ClipToBounds="True">
-                                                                    <Image Source="{Binding PreviewImage}"
-                                                                           MaxWidth="256"
-                                                                           MaxHeight="256"
-                                                                           Stretch="Uniform"
-                                                                           StretchDirection="DownOnly"
-                                                                           RenderOptions.BitmapScalingMode="HighQuality"/>
-                                                                </Border>
-
-                                                                <!-- Footer: Original Dimensions & File Size -->
-                                                                <Grid Margin="0,8,0,0">
-                                                                    <Grid.ColumnDefinitions>
-                                                                        <ColumnDefinition Width="*"/>
-                                                                        <ColumnDefinition Width="Auto"/>
-                                                                    </Grid.ColumnDefinitions>
-                                                                    <TextBlock Text="{Binding DimensionsText}"
-                                                                               FontSize="11"
-                                                                               FontWeight="Medium"
-                                                                               Foreground="{StaticResource BrushTextSecondary}"
-                                                                               VerticalAlignment="Center"/>
-                                                                    <TextBlock Grid.Column="1"
-                                                                               Text="{Binding FileSizeFormatted}"
-                                                                               FontSize="11"
-                                                                               Foreground="{StaticResource BrushTextMuted}"
-                                                                               VerticalAlignment="Center"/>
-                                                                </Grid>
-                                                            </StackPanel>
-                                                        </ToolTip>
-                                                    </Border.ToolTip>
-                                                    <Image Source="{Binding PreviewImage}"
-                                                           Stretch="Uniform"
-                                                           RenderOptions.BitmapScalingMode="HighQuality"/>
-                                                </Border>
-
-                                                <!-- Image Info -->
-                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding FileName}"
-                                                               FontWeight="SemiBold"
-                                                               FontSize="14"
-                                                               Foreground="{StaticResource BrushTextPrimary}"
-                                                               TextTrimming="CharacterEllipsis"/>
-
-                                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
-                                                        <!-- Format Pill -->
-                                                        <Border Background="#1C2333" CornerRadius="3" Padding="6,2" Margin="0,0,8,0">
-                                                            <TextBlock Text="{Binding Extension}"
-                                                                       FontSize="11"
-                                                                       FontWeight="Bold"
-                                                                       Foreground="#60A5FA"/>
-                                                        </Border>
-                                                        <!-- Dimensions -->
-                                                        <TextBlock Text="{Binding DimensionsText}"
-                                                                   FontSize="12"
-                                                                   Foreground="{StaticResource BrushTextSecondary}"
-                                                                   Margin="0,0,12,0"
-                                                                   VerticalAlignment="Center"/>
-                                                        <!-- File Size -->
-                                                        <TextBlock Text="{Binding FileSizeFormatted}"
-                                                                   FontSize="12"
-                                                                   Foreground="{StaticResource BrushTextMuted}"
-                                                                   VerticalAlignment="Center"/>
-                                                    </StackPanel>
-
-                                                    <!-- Error Message if failed -->
-                                                    <TextBlock Text="{Binding ErrorMessage}"
-                                                               FontSize="12"
-                                                               Foreground="#F87171"
-                                                               TextWrapping="Wrap"
-                                                               Margin="0,4,0,0"
-                                                               Visibility="{Binding IsFailed, Converter={StaticResource BoolToVisConverter}}"/>
-                                                </StackPanel>
-
-                                                <!-- Status & Action Buttons -->
-                                                <StackPanel Grid.Column="2"
-                                                            Orientation="Horizontal"
-                                                            VerticalAlignment="Center">
-                                                    <!-- Status Badge -->
-                                                    <Border Background="{Binding Status, Converter={StaticResource StatusToBadgeBgConverter}}"
-                                                            BorderBrush="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"
-                                                            BorderThickness="1"
-                                                            CornerRadius="12"
-                                                            Padding="11,5"
-                                                            Margin="0,0,10,0">
-                                                        <TextBlock Text="{Binding Status, Converter={StaticResource StatusToTextConverter}}"
-                                                                   FontSize="12"
-                                                                   FontWeight="SemiBold"
-                                                                   Foreground="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"/>
-                                                    </Border>
-
-                                                    <!-- Open In Explorer Button (Visible if Success) -->
-                                                    <Button Style="{StaticResource ModernButton}"
-                                                            Padding="10,5"
-                                                            FontSize="12"
-                                                            Content="Open"
-                                                            ToolTip="Open Output in Explorer"
-                                                            Command="{Binding DataContext.OpenItemFolderCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                            CommandParameter="{Binding}"
-                                                            Visibility="{Binding IsSuccess, Converter={StaticResource BoolToVisConverter}}"
-                                                            Margin="0,0,8,0"/>
-
-                                                    <!-- Remove Button -->
-                                                    <Button Style="{StaticResource SmallIconButton}"
-                                                            Content="✕"
-                                                            FontSize="13"
-                                                            Foreground="{StaticResource BrushTextMuted}"
-                                                            ToolTip="Remove from queue"
-                                                            Command="{Binding DataContext.RemoveItemCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                            CommandParameter="{Binding}"/>
-                                                </StackPanel>
-                                            </Grid>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-                    </Grid>
-                </Border>
-
-                <!-- Queue Container Card -->
-                <Border x:Name="DropZoneBorder"
-                        Grid.Row="1"
-                        Background="{StaticResource BrushBgDropZone}"
-                        BorderBrush="{StaticResource BrushBorder}"
-                        BorderThickness="2"
-                        CornerRadius="10"
-                        Padding="22,20"
-                        Cursor="Hand"
-                        MouseDown="DropZone_MouseDown" VerticalAlignment="Bottom">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,0,0"/>
-
-                        <!-- Browse Buttons -->
-                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Style="{StaticResource ModernButton}"
-                                    Command="{Binding AddFilesCommand}"
-                                    Content="Browse Images"
-                                    Margin="0,0,8,0" FontFamily="Segoe UI Semibold" FontSize="16"/>
-                            <Button Style="{StaticResource ModernButton}"
-                                    Command="{Binding AddFolderCommand}"
-                                    Content="Add Folder" FontFamily="Segoe UI Semibold" FontSize="16" Margin="0,0,8,0"/>
-                            <Button Style="{StaticResource SmallIconButton}"
-                                    Command="{Binding ClearAllCommand}"
-                                    Content="Clear All"
-                                    Foreground="#F87171" FontFamily="Segoe UI Semibold" FontSize="16"/>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,4">
+                                        <Image Width="96" Height="48" HorizontalAlignment="Center" Margin="0,0,0,0" Source="/Resources/png.png"/>
+                                        <Image Width="96" Height="48" HorizontalAlignment="Center" Margin="0,0,0,0" Source="/Resources/svg.png"/>
+                                        <Image Width="96" Height="48" HorizontalAlignment="Center" Margin="0,0,0,0" Source="/Resources/webp.png"/>
+                                    </StackPanel>
+                                    <TextBlock Text="Transparency from PNG, GIF, WEBP, and SVG is preserved automatically with full 32-bit alpha channel support."
+                                               FontSize="14"
+                                               Foreground="{DynamicResource BrushTextSecondary}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,16,0,4"
+                                               FontFamily="Segoe UI Historic"/>
+                                </StackPanel>
+                            </Border>
                         </StackPanel>
                     </Grid>
-                </Border>
-            </Grid>
 
-            <!-- RIGHT: Conversion Configuration Panel -->
+                    <!-- Populated Queue List -->
+                    <ScrollViewer Grid.Row="0"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="{Binding ItemCount, Converter={StaticResource CountToVisConverter}}"
+                                  Padding="14" Margin="0,0,0,4">
+                        <ItemsControl ItemsSource="{Binding Items}" FontFamily="Segoe UI Semilight">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type models:ConversionItem}">
+                                    <Border Background="{StaticResource BrushBgCardSecondary}"
+                                            BorderThickness="1"
+                                            CornerRadius="8"
+                                            Padding="14,12"
+                                            Margin="0,0,0,10"
+                                            Cursor="Hand"
+                                            MouseLeftButtonDown="QueueItem_MouseDown">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="BorderBrush" Value="{StaticResource BrushBorder}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                        <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <!-- Thumbnail Preview -->
+                                                <ColumnDefinition Width="Auto"/>
+                                                <!-- Details -->
+                                                <ColumnDefinition Width="*"/>
+                                                <!-- Multiple/Single Pill, Status Badge & Actions -->
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Thumbnail with Checkerboard background and Hover ToolTip -->
+                                            <Border Width="54" Height="54"
+                                                    CornerRadius="6"
+                                                    Background="{StaticResource CheckerboardBrush}"
+                                                    BorderThickness="1"
+                                                    Margin="0,0,16,0"
+                                                    ClipToBounds="True"
+                                                    Cursor="Hand"
+                                                    ToolTipService.InitialShowDelay="150"
+                                                    ToolTipService.BetweenShowDelay="0"
+                                                    ToolTipService.ShowDuration="60000"
+                                                    ToolTipService.Placement="Right"
+                                                    ToolTipService.HorizontalOffset="14">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="BorderBrush" Value="{StaticResource BrushBorder}"/>
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter Property="BorderBrush" Value="{StaticResource BrushAccentHover}"/>
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <Border.ToolTip>
+                                                    <ToolTip Style="{StaticResource ImagePreviewToolTipStyle}">
+                                                        <StackPanel Width="Auto" MaxWidth="280">
+                                                            <Grid Margin="0,0,0,8">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*"/>
+                                                                    <ColumnDefinition Width="Auto"/>
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Text="{Binding FileName}"
+                                                                           FontWeight="SemiBold"
+                                                                           FontSize="12"
+                                                                           Foreground="{StaticResource BrushTextPrimary}"
+                                                                           TextTrimming="CharacterEllipsis"
+                                                                           VerticalAlignment="Center"
+                                                                           MaxWidth="200"/>
+                                                                <Border Grid.Column="1" Background="#1C2333" CornerRadius="3" Padding="5,1" Margin="6,0,0,0">
+                                                                    <TextBlock Text="{Binding Extension}"
+                                                                               FontSize="10"
+                                                                               FontWeight="Bold"
+                                                                               Foreground="#60A5FA"/>
+                                                                </Border>
+                                                            </Grid>
+
+                                                            <Border Background="{StaticResource CheckerboardBrush}"
+                                                                    BorderBrush="{StaticResource BrushBorder}"
+                                                                    BorderThickness="1"
+                                                                    CornerRadius="6"
+                                                                    MaxWidth="256"
+                                                                    MaxHeight="256"
+                                                                    HorizontalAlignment="Center"
+                                                                    VerticalAlignment="Center"
+                                                                    ClipToBounds="True">
+                                                                <Image Source="{Binding PreviewImage}"
+                                                                       MaxWidth="256"
+                                                                       MaxHeight="256"
+                                                                       Stretch="Uniform"
+                                                                       StretchDirection="DownOnly"
+                                                                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                                                            </Border>
+
+                                                            <Grid Margin="0,8,0,0">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*"/>
+                                                                    <ColumnDefinition Width="Auto"/>
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Text="{Binding DimensionsText}"
+                                                                           FontSize="11"
+                                                                           FontWeight="Medium"
+                                                                           Foreground="{StaticResource BrushTextSecondary}"
+                                                                           VerticalAlignment="Center"/>
+                                                                <TextBlock Grid.Column="1"
+                                                                           Text="{Binding FileSizeFormatted}"
+                                                                           FontSize="11"
+                                                                           Foreground="{StaticResource BrushTextMuted}"
+                                                                           VerticalAlignment="Center"/>
+                                                            </Grid>
+                                                        </StackPanel>
+                                                    </ToolTip>
+                                                </Border.ToolTip>
+                                                <Image Source="{Binding PreviewImage}"
+                                                       Stretch="Uniform"
+                                                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                                            </Border>
+
+                                            <!-- Image Info & Details -->
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding FileName}"
+                                                           FontWeight="SemiBold"
+                                                           FontSize="14"
+                                                           Foreground="{StaticResource BrushTextPrimary}"
+                                                           TextTrimming="CharacterEllipsis"/>
+
+                                                <!-- Format Pill + Dimensions + File Size -->
+                                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                    <Border Background="#1C2333" CornerRadius="3" Padding="6,2" Margin="0,0,8,0">
+                                                        <TextBlock Text="{Binding Extension}"
+                                                                   FontSize="11"
+                                                                   FontWeight="Bold"
+                                                                   Foreground="#60A5FA"/>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding DimensionsText}"
+                                                               FontSize="12"
+                                                               Foreground="{StaticResource BrushTextSecondary}"
+                                                               Margin="0,0,12,0"
+                                                               VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding FileSizeFormatted}"
+                                                               FontSize="12"
+                                                               Foreground="{StaticResource BrushTextMuted}"
+                                                               VerticalAlignment="Center"/>
+                                                </StackPanel>
+
+                                                <!-- Brief Info Text (Color dynamically matches Multiple / Single switch) -->
+                                                <TextBlock Text="{Binding BriefInfoText}"
+                                                           FontSize="12"
+                                                           FontWeight="Medium"
+                                                           Margin="0,4,0,0">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#A3E635"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding OutputMode}" Value="{x:Static models:ItemOutputMode.Single}">
+                                                                    <Setter Property="Foreground" Value="#C084FC"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+
+                                                <!-- Error Message if failed -->
+                                                <TextBlock Text="{Binding ErrorMessage}"
+                                                           FontSize="12"
+                                                           Foreground="#F87171"
+                                                           TextWrapping="Wrap"
+                                                           Margin="0,4,0,0"
+                                                           Visibility="{Binding IsFailed, Converter={StaticResource BoolToVisConverter}}"/>
+                                            </StackPanel>
+
+                                            <!-- Multiple/Single Pill, Status Badge & Actions -->
+                                            <StackPanel Grid.Column="2"
+                                                        Orientation="Horizontal"
+                                                        VerticalAlignment="Center">
+                                                <!-- Multiple / Single Switch Button -->
+                                                <Button Command="{Binding DataContext.ToggleOutputModeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        Margin="0,0,12,0">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource PillSwitchButton}">
+                                                            <!-- Default (Multiple): Lime-green -->
+                                                            <Setter Property="Content" Value="Multiple"/>
+                                                            <Setter Property="Foreground" Value="#A3E635"/>
+                                                            <Setter Property="BorderBrush" Value="#65A30D"/>
+                                                            <Setter Property="Background" Value="#17261B"/>
+                                                            <Style.Triggers>
+                                                                <!-- Single: Lavender / Violet -->
+                                                                <DataTrigger Binding="{Binding OutputMode}" Value="{x:Static models:ItemOutputMode.Single}">
+                                                                    <Setter Property="Content" Value="Single"/>
+                                                                    <Setter Property="Foreground" Value="#C084FC"/>
+                                                                    <Setter Property="BorderBrush" Value="#9333EA"/>
+                                                                    <Setter Property="Background" Value="#231930"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+
+                                                <!-- Status Badge -->
+                                                <Border Background="{Binding Status, Converter={StaticResource StatusToBadgeBgConverter}}"
+                                                        BorderBrush="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"
+                                                        BorderThickness="1"
+                                                        CornerRadius="12"
+                                                        Padding="11,5"
+                                                        Margin="0,0,10,0">
+                                                    <TextBlock Text="{Binding Status, Converter={StaticResource StatusToTextConverter}}"
+                                                               FontSize="12"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"/>
+                                                </Border>
+
+                                                <!-- Open In Explorer Button (Visible if Success) -->
+                                                <Button Style="{StaticResource ModernButton}"
+                                                        Padding="10,5"
+                                                        FontSize="12"
+                                                        Content="Open"
+                                                        ToolTip="Open Output in Explorer"
+                                                        Command="{Binding DataContext.OpenItemFolderCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        Visibility="{Binding IsSuccess, Converter={StaticResource BoolToVisConverter}}"
+                                                        Margin="0,0,8,0"/>
+
+                                                <!-- Remove Button -->
+                                                <Button Style="{StaticResource SmallIconButton}"
+                                                        Content="✕"
+                                                        FontSize="13"
+                                                        Foreground="{StaticResource BrushTextMuted}"
+                                                        ToolTip="Remove from queue"
+                                                        Command="{Binding DataContext.RemoveItemCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- Bottom Status & Progress Bar inside Queue List Card -->
+                    <Border Grid.Row="1"
+                            Background="#12151B"
+                            BorderBrush="{StaticResource BrushBorder}"
+                            BorderThickness="0,1,0,0"
+                            CornerRadius="0,0,9,9"
+                            Padding="18,12">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="{Binding StatusMessage}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource BrushTextSecondary}"/>
+
+                            <ProgressBar Grid.Row="1"
+                                         Style="{StaticResource ModernProgressBar}"
+                                         Value="{Binding ProgressPercentage}"
+                                         Maximum="100"
+                                         Margin="0,8,0,0"
+                                         Visibility="{Binding IsConverting, Converter={StaticResource BoolToVisConverter}}"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- RIGHT: Configuration & Information Column -->
             <ScrollViewer Grid.Column="1"
                           VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled">
                 <StackPanel>
-                    <!-- CARD 1: Resolutions -->
+                    <!-- CARD 1: Information (Replaces Resolutions) -->
                     <Border Background="{StaticResource BrushBgCard}"
                             BorderBrush="{StaticResource BrushBorder}"
                             BorderThickness="1"
                             CornerRadius="10"
                             Padding="18"
-                            Margin="0,0,0,14">
-                        <StackPanel>
-                            <TextBlock Text="Target Resolutions"
-                                       FontSize="16"
-                                       FontWeight="Bold"
-                                       Foreground="{StaticResource BrushTextPrimary}" FontFamily="Segoe UI Semibold"/>
-                            <TextBlock Text="Select sizes to bundle into the .ico file"
-                                       FontSize="14"
-                                       Foreground="{StaticResource BrushTextSecondary}"
-                                       Margin="0,3,0,14" FontFamily="Segoe UI Semilight"/>
+                            Margin="0,0,0,14"
+                            MinHeight="210">
+                        <Grid MinHeight="180">
+                            <!-- Invisible placeholder reserved when queue is empty -->
+                            <StackPanel Visibility="{Binding HasActiveItem, Converter={StaticResource BoolToVisConverter}}">
+                                <!-- Source Section -->
+                                <TextBlock Text="Source"
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource BrushTextPrimary}"
+                                           FontFamily="Segoe UI Semibold"
+                                           Margin="0,0,0,8"/>
 
-                            <!-- Presets -->
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                                <Button Style="{StaticResource PresetChipButton}"
-                                        Content="All Sizes"
-                                        Command="{Binding ApplyPresetCommand}"
-                                        CommandParameter="AllSizes"
-                                        Margin="0,0,6,0" FontFamily="Segoe UI Historic"/>
-                                <Button Style="{StaticResource PresetChipButton}"
-                                        Content="Win Standard"
-                                        Command="{Binding ApplyPresetCommand}"
-                                        CommandParameter="WindowsStandard"
-                                        Margin="0,0,6,0" FontFamily="Segoe UI Historic"/>
-                                <Button Style="{StaticResource PresetChipButton}"
-                                        Content="Favicon"
-                                        Command="{Binding ApplyPresetCommand}"
-                                        CommandParameter="WebFavicon"
-                                        Margin="0,0,6,0" FontFamily="Segoe UI Historic"/>
-                                <Button Style="{StaticResource PresetChipButton}"
-                                        Content="Minimal"
-                                        Command="{Binding ApplyPresetCommand}"
-                                        CommandParameter="Minimal" FontFamily="Segoe UI Historic"/>
+                                <StackPanel Margin="0,0,0,16">
+                                    <TextBlock Text="{Binding SelectedItem.FileName, StringFormat='File Name: {0}'}"
+                                               FontSize="13"
+                                               Foreground="{StaticResource BrushTextSecondary}"
+                                               TextTrimming="CharacterEllipsis"
+                                               Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding SelectedItem.Extension, StringFormat='Type: {0}'}"
+                                               FontSize="13"
+                                               Foreground="{StaticResource BrushTextSecondary}"
+                                               Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding SelectedItem.SourceResolutionText, StringFormat='Resolution: {0}'}"
+                                               FontSize="13"
+                                               Foreground="{StaticResource BrushTextSecondary}"/>
+                                </StackPanel>
+
+                                <!-- Convertion Section -->
+                                <TextBlock Text="Convertion"
+                                           FontSize="16"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource BrushTextPrimary}"
+                                           FontFamily="Segoe UI Semibold"
+                                           Margin="0,0,0,8"/>
+
+                                <StackPanel>
+                                    <TextBlock Text="{Binding SelectedItem.IcoTypeDescription, StringFormat='ICO Type: {0}'}"
+                                               FontSize="13"
+                                               Foreground="{StaticResource BrushTextSecondary}"
+                                               Margin="0,0,4,4"/>
+                                    <TextBlock Text="Included Resolution:"
+                                               FontSize="13"
+                                               Foreground="{StaticResource BrushTextSecondary}"
+                                               Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding SelectedItem.IncludedResolutionsText}"
+                                               FontSize="13"
+                                               Foreground="{StaticResource BrushTextPrimary}"
+                                               FontWeight="Medium"
+                                               TextWrapping="Wrap"
+                                               LineHeight="19"/>
+                                </StackPanel>
                             </StackPanel>
-
-                            <!-- Size Checkboxes -->
-                            <ItemsControl ItemsSource="{Binding AvailableSizes}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type models:IconSizeOption}">
-                                        <Border Padding="0,6">
-                                            <CheckBox Style="{StaticResource ModernCheckBox}"
-                                                      IsChecked="{Binding IsSelected}">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="{Binding Label}"
-                                                               FontWeight="SemiBold"
-                                                               Width="85"/>
-                                                    <TextBlock Text="{Binding Description}"
-                                                               Foreground="{StaticResource BrushTextSecondary}"
-                                                               FontSize="12"/>
-                                                </StackPanel>
-                                            </CheckBox>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
+                        </Grid>
                     </Border>
 
-                    <!-- CARD 2: Aspect Ratio Mode -->
+                    <!-- CARD 2: Aspect Ratio Handling -->
                     <Border Background="{StaticResource BrushBgCard}"
                             BorderBrush="{StaticResource BrushBorder}"
                             BorderThickness="1"
@@ -447,11 +479,13 @@ FontSize="14"
                             <TextBlock Text="Aspect Ratio Handling"
                                        FontSize="16"
                                        FontWeight="Bold"
-                                       Foreground="{StaticResource BrushTextPrimary}" FontFamily="Segoe UI Semibold"/>
+                                       Foreground="{StaticResource BrushTextPrimary}"
+                                       FontFamily="Segoe UI Semibold"/>
                             <TextBlock Text="How non-square images are fitted into square icons"
-                                       FontSize="14"
+                                       FontSize="13"
                                        Foreground="{StaticResource BrushTextSecondary}"
-                                       Margin="0,3,0,14" FontFamily="Segoe UI Semilight"/>
+                                       Margin="0,3,0,14"
+                                       FontFamily="Segoe UI Semilight"/>
 
                             <RadioButton Style="{StaticResource ModernRadioButton}"
                                          GroupName="AspectRatio"
@@ -459,29 +493,40 @@ FontSize="14"
                                          Margin="0,0,0,10">
                                 <StackPanel>
                                     <TextBlock Text="Fit &amp; Pad (Transparent)" FontFamily="Segoe UI Historic" FontSize="14"/>
-                                    <TextBlock
-                                               FontSize="14" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Segoe UI Semilight"><Run Text="Maintains aspect ratio with"/><LineBreak/><Run Text="transparent padding (Recommended)"/></TextBlock>
+                                    <TextBlock FontSize="13"
+                                               Foreground="{StaticResource BrushTextSecondary}"
+                                               FontFamily="Segoe UI Semilight">
+                                        <Run Text="Maintains aspect ratio with"/><LineBreak/><Run Text="transparent padding (Recommended)"/>
+                                    </TextBlock>
                                 </StackPanel>
                             </RadioButton>
 
                             <RadioButton Style="{StaticResource ModernRadioButton}"
                                          GroupName="AspectRatio"
                                          IsChecked="{Binding AspectRatioMode, Converter={x:Static local:EnumToBoolConverter.Instance}, ConverterParameter={x:Static models:AspectRatioMode.CenterCrop}}"
-                                         Margin="0,0,0,10" FontFamily="Segoe UI Historic" UseLayoutRounding="False" FontSize="14">
+                                         Margin="0,0,0,10"
+                                         FontFamily="Segoe UI Historic"
+                                         FontSize="14">
                                 <StackPanel>
                                     <TextBlock Text="Center Crop" FontWeight="SemiBold" FontFamily="Segoe UI Historic" FontSize="14"/>
                                     <TextBlock Text="Crops edges to completely fill the icon frame"
-                                               FontSize="14" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Segoe UI Semilight"/>
+                                               FontSize="13"
+                                               Foreground="{StaticResource BrushTextSecondary}"
+                                               FontFamily="Segoe UI Semilight"/>
                                 </StackPanel>
                             </RadioButton>
 
                             <RadioButton Style="{StaticResource ModernRadioButton}"
                                          GroupName="AspectRatio"
-                                         IsChecked="{Binding AspectRatioMode, Converter={x:Static local:EnumToBoolConverter.Instance}, ConverterParameter={x:Static models:AspectRatioMode.Stretch}}" FontFamily="Segoe UI Historic" FontSize="14">
+                                         IsChecked="{Binding AspectRatioMode, Converter={x:Static local:EnumToBoolConverter.Instance}, ConverterParameter={x:Static models:AspectRatioMode.Stretch}}"
+                                         FontFamily="Segoe UI Historic"
+                                         FontSize="14">
                                 <StackPanel>
                                     <TextBlock Text="Stretch" FontWeight="SemiBold" FontFamily="Segoe UI Historic" FontSize="14"/>
                                     <TextBlock Text="Distorts image to exact square dimensions"
-                                               FontSize="14" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Segoe UI Semilight"/>
+                                               FontSize="13"
+                                               Foreground="{StaticResource BrushTextSecondary}"
+                                               FontFamily="Segoe UI Semilight"/>
                                 </StackPanel>
                             </RadioButton>
                         </StackPanel>
@@ -492,29 +537,34 @@ FontSize="14"
                             BorderBrush="{StaticResource BrushBorder}"
                             BorderThickness="1"
                             CornerRadius="10"
-                            Padding="18"
-                            Margin="0,0,0,14">
+                            Padding="18">
                         <StackPanel>
                             <TextBlock Text="Output Destination"
                                        FontSize="16"
                                        FontWeight="Bold"
-                                       Foreground="{StaticResource BrushTextPrimary}" FontFamily="Segoe UI Semibold"/>
+                                       Foreground="{StaticResource BrushTextPrimary}"
+                                       FontFamily="Segoe UI Semibold"/>
                             <TextBlock Text="Where the generated .ico files will be saved"
-                                       FontSize="14"
+                                       FontSize="13"
                                        Foreground="{StaticResource BrushTextSecondary}"
-                                       Margin="0,3,0,14" FontFamily="Segoe UI Semilight"/>
+                                       Margin="0,3,0,14"
+                                       FontFamily="Segoe UI Semilight"/>
 
                             <RadioButton Style="{StaticResource ModernRadioButton}"
                                          GroupName="Destination"
                                          IsChecked="{Binding DestinationMode, Converter={x:Static local:EnumToBoolConverter.Instance}, ConverterParameter={x:Static models:OutputDestinationMode.SameAsSource}}"
-                                         Margin="0,0,0,10" FontFamily="Segoe UI Historic" FontSize="14">
+                                         Margin="0,0,0,10"
+                                         FontFamily="Segoe UI Historic"
+                                         FontSize="14">
                                 <TextBlock Text="Same folder as source image" FontWeight="SemiBold" FontFamily="Segoe UI Historic" FontSize="14"/>
                             </RadioButton>
 
                             <RadioButton Style="{StaticResource ModernRadioButton}"
                                          GroupName="Destination"
                                          IsChecked="{Binding DestinationMode, Converter={x:Static local:EnumToBoolConverter.Instance}, ConverterParameter={x:Static models:OutputDestinationMode.CustomFolder}}"
-                                         Margin="0,0,0,10" FontFamily="Segoe UI Historic" FontSize="14">
+                                         Margin="0,0,0,10"
+                                         FontFamily="Segoe UI Historic"
+                                         FontSize="14">
                                 <TextBlock Text="Custom destination folder" FontWeight="SemiBold" FontFamily="Segoe UI Historic" FontSize="14"/>
                             </RadioButton>
 
@@ -526,53 +576,18 @@ FontSize="14"
                                 </Grid.ColumnDefinitions>
                                 <TextBox Style="{StaticResource ModernTextBox}"
                                          Text="{Binding CustomOutputFolder, UpdateSourceTrigger=PropertyChanged}"
-                                         IsReadOnly="True" FontFamily="Segoe UI Historic" FontSize="14"/>
+                                         IsReadOnly="True"
+                                         FontFamily="Segoe UI Historic"
+                                         FontSize="13"/>
                                 <Button Grid.Column="1"
                                         Style="{StaticResource ModernButton}"
                                         Content="Browse..."
                                         Command="{Binding SelectCustomFolderCommand}"
                                         Margin="8,0,0,0"
-                                        Padding="12,7" FontFamily="Segoe UI Historic"/>
+                                        Padding="12,6"
+                                        FontSize="13"
+                                        FontFamily="Segoe UI Historic"/>
                             </Grid>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- CARD 4: Packaging Mode -->
-                    <Border Background="{StaticResource BrushBgCard}"
-                            BorderBrush="{StaticResource BrushBorder}"
-                            BorderThickness="1"
-                            CornerRadius="10"
-                            Padding="18">
-                        <StackPanel>
-                            <TextBlock Text="ICO Packaging"
-                                       FontSize="16"
-                                       FontWeight="Bold"
-                                       Foreground="{StaticResource BrushTextPrimary}" UseLayoutRounding="True" FontFamily="Segoe UI Semibold"/>
-                            <TextBlock Text="Container format for output"
-                                       FontSize="14"
-                                       Foreground="{StaticResource BrushTextSecondary}"
-                                       Margin="0,3,0,14" FontFamily="Segoe UI Semilight"/>
-
-                            <RadioButton Style="{StaticResource ModernRadioButton}"
-                                         GroupName="Packaging"
-                                         IsChecked="{Binding PackagingMode, Converter={x:Static local:EnumToBoolConverter.Instance}, ConverterParameter={x:Static models:PackagingMode.SingleMultiSizeIco}}"
-                                         Margin="0,0,0,10" FontFamily="Segoe UI Historic" FontSize="14">
-                                <StackPanel>
-                                    <TextBlock Text="Single Multi-Size .ICO (Standard)" FontWeight="SemiBold" FontFamily="Segoe UI Historic" FontSize="14"/>
-                                    <TextBlock Text="One .ico file containing all chosen sizes"
-                                               FontSize="14" Foreground="{StaticResource BrushTextSecondary}"/>
-                                </StackPanel>
-                            </RadioButton>
-
-                            <RadioButton Style="{StaticResource ModernRadioButton}"
-                                         GroupName="Packaging"
-                                         IsChecked="{Binding PackagingMode, Converter={x:Static local:EnumToBoolConverter.Instance}, ConverterParameter={x:Static models:PackagingMode.SeparateIcoPerSize}}">
-                                <StackPanel>
-                                    <TextBlock Text="Separate .ICO per Resolution" FontWeight="SemiBold"/>
-                                    <TextBlock Text="Creates a folder per image containing image_24x24.ico, etc."
-                                               FontSize="12" Foreground="{StaticResource BrushTextSecondary}"/>
-                                </StackPanel>
-                            </RadioButton>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -580,46 +595,62 @@ FontSize="14"
         </Grid>
 
         <!-- ================= FOOTER / ACTION BAR ================= -->
-        <Border Grid.Row="2"
+        <Border Grid.Row="1"
                 Background="{StaticResource BrushBgCard}"
                 BorderBrush="{StaticResource BrushBorder}"
                 BorderThickness="0,1,0,0"
-                Padding="26,16">
+                Padding="22,14">
             <Grid>
                 <Grid.ColumnDefinitions>
+                    <!-- Left: Browse Images, Add Folder, Remove All -->
                     <ColumnDefinition Width="*"/>
+                    <!-- Right: Convert & Cancel Buttons -->
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Left: Status & Progress -->
-                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
-                    <TextBlock Text="{Binding StatusMessage}"
-                               FontSize="14"
-                               FontWeight="SemiBold"
-                               Foreground="{StaticResource BrushTextPrimary}"/>
+                <!-- Left Action Buttons -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource ModernButton}"
+                            Command="{Binding AddFilesCommand}"
+                            Content="Browse Images"
+                            Margin="0,0,10,0"
+                            Padding="18,10"
+                            FontSize="15"
+                            FontFamily="Segoe UI Semibold"/>
 
-                    <ProgressBar Style="{StaticResource ModernProgressBar}"
-                                 Value="{Binding ProgressPercentage}"
-                                 Maximum="100"
-                                 Margin="0,8,0,0"
-                                 Visibility="{Binding IsConverting, Converter={StaticResource BoolToVisConverter}}"/>
-                        </StackPanel>
+                    <Button Style="{StaticResource ModernButton}"
+                            Command="{Binding AddFolderCommand}"
+                            Content="Add Folder"
+                            Margin="0,0,10,0"
+                            Padding="18,10"
+                            FontSize="15"
+                            FontFamily="Segoe UI Semibold"/>
 
-                <!-- Right: Action Buttons -->
+                    <Button Style="{StaticResource DangerButton}"
+                            Command="{Binding ClearAllCommand}"
+                            Content="Remove All"
+                            Padding="22,10"
+                            FontSize="15"
+                            FontFamily="Segoe UI Semibold"/>
+                </StackPanel>
+
+                <!-- Right Action Buttons -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Style="{StaticResource ModernButton}"
                             Content="Cancel"
                             Command="{Binding CancelCommand}"
                             Visibility="{Binding IsConverting, Converter={StaticResource BoolToVisConverter}}"
-                            Margin="0,0,14,0" FontFamily="Segoe UI Historic" FontSize="16"/>
+                            Margin="0,0,12,0"
+                            Padding="18,10"
+                            FontFamily="Segoe UI Semibold"
+                            FontSize="15"/>
 
                     <Button Style="{StaticResource PrimaryButton}"
                             Command="{Binding ConvertAllCommand}"
-                            Padding="26,11"
-                            FontSize="16" FontFamily="Segoe UI Semibold">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Convert to ICO" FontWeight="Bold" FontFamily="Segoe UI Historic" FontSize="16"/>
-                        </StackPanel>
+                            Padding="28,11"
+                            FontSize="15"
+                            FontFamily="Segoe UI Semibold">
+                        <TextBlock Text="Convert to ICO" FontWeight="Bold" FontSize="15"/>
                     </Button>
                 </StackPanel>
             </Grid>

@@ -127,4 +127,99 @@ public class MainViewModelTests
         item.OriginalHeight = 128;
         Assert.Equal("128 × 128 px", item.DimensionsText);
     }
+
+    [Fact]
+    public void Algorithm_ExampleA_300x200_Selects256AsMaxPreset()
+    {
+        var item = new ConversionItem("test.png");
+        item.OriginalWidth = 300;
+        item.OriginalHeight = 200;
+        item.IsAnalyzed = true;
+
+        Assert.Equal(300, item.ReferenceNumber);
+        Assert.Equal(256, item.MaxPresetSize);
+        Assert.Equal(ItemOutputMode.Multiple, item.OutputMode);
+        Assert.Equal(new[] { 16, 24, 32, 48, 64, 96, 128, 256 }, item.CalculatedSizes);
+        Assert.Equal("Multiple size: 16 × 16 ~ 256 × 256", item.BriefInfoText);
+
+        // Switch to single mode
+        item.ToggleOutputMode();
+        Assert.Equal(ItemOutputMode.Single, item.OutputMode);
+        Assert.Equal(new[] { 256 }, item.CalculatedSizes);
+        Assert.Equal("Single size: 256 × 256", item.BriefInfoText);
+    }
+
+    [Fact]
+    public void Algorithm_ExampleB_150x200_Selects128AsMaxPreset()
+    {
+        var item = new ConversionItem("test.png");
+        item.OriginalWidth = 150;
+        item.OriginalHeight = 200;
+        item.IsAnalyzed = true;
+
+        Assert.Equal(200, item.ReferenceNumber);
+        Assert.Equal(128, item.MaxPresetSize);
+        Assert.Equal(ItemOutputMode.Multiple, item.OutputMode);
+        Assert.Equal(new[] { 16, 24, 32, 48, 64, 96, 128 }, item.CalculatedSizes);
+        Assert.Equal("Multiple size: 16 × 16 ~ 128 × 128", item.BriefInfoText);
+
+        // Switch to single mode
+        item.ToggleOutputMode();
+        Assert.Equal(ItemOutputMode.Single, item.OutputMode);
+        Assert.Equal(new[] { 128 }, item.CalculatedSizes);
+        Assert.Equal("Single size: 128 × 128", item.BriefInfoText);
+    }
+
+    [Fact]
+    public void Algorithm_EdgeCases_Under16AndOver1024()
+    {
+        var smallItem = new ConversionItem("small.png") { OriginalWidth = 12, OriginalHeight = 12, IsAnalyzed = true };
+        Assert.Equal(16, smallItem.MaxPresetSize);
+        Assert.Equal(new[] { 16 }, smallItem.CalculatedSizes);
+
+        var largeItem = new ConversionItem("large.png") { OriginalWidth = 1920, OriginalHeight = 1080, IsAnalyzed = true };
+        Assert.Equal(1024, largeItem.MaxPresetSize);
+        Assert.Equal(10, largeItem.CalculatedSizes.Count);
+        Assert.Equal(1024, largeItem.CalculatedSizes.Last());
+    }
+
+    [Fact]
+    public void Information_Reaction_FollowsRules()
+    {
+        var mockService = new MockConversionService();
+        var vm = new MainViewModel(mockService);
+
+        // First launch: no items, Information shows nothing
+        Assert.Null(vm.SelectedItem);
+        Assert.False(vm.HasActiveItem);
+
+        // 1. One item added: display that item
+        var item1 = new ConversionItem("item1.png") { OriginalWidth = 300, OriginalHeight = 200, IsAnalyzed = true };
+        vm.Items.Add(item1);
+        vm.SelectedItem = item1;
+        Assert.Equal(item1, vm.SelectedItem);
+        Assert.True(vm.HasActiveItem);
+        Assert.True(item1.IsActive);
+
+        // 2. Multiple items added: display the latest added item
+        var item2 = new ConversionItem("item2.png") { OriginalWidth = 500, OriginalHeight = 500, IsAnalyzed = true };
+        vm.Items.Add(item2);
+        vm.SelectedItem = item2;
+        Assert.Equal(item2, vm.SelectedItem);
+        Assert.True(item2.IsActive);
+        Assert.False(item1.IsActive);
+
+        // 3. User clicks item1 or switches mode: displays active item
+        vm.ToggleOutputModeCommand.Execute(item1);
+        Assert.Equal(item1, vm.SelectedItem);
+        Assert.True(item1.IsActive);
+        Assert.False(item2.IsActive);
+        Assert.Equal(ItemOutputMode.Single, item1.OutputMode);
+
+        // 4. Remove all / cleared: Information shows nothing
+        vm.ClearAllCommand.Execute(null);
+        Assert.Null(vm.SelectedItem);
+        Assert.False(vm.HasActiveItem);
+        Assert.Empty(vm.Items);
+    }
 }

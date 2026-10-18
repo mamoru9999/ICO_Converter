@@ -13,6 +13,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="app.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Include="Resources\app.ico" />
     <Content Include="Resources\app.png" />
   </ItemGroup>
@@ -31,6 +35,10 @@
 	
 	<ItemGroup>
 		<PackageReference Include="System.Drawing.Common" Version="7.0.0" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <Resource Include="app.png" />
 	</ItemGroup>
 
   <ItemGroup>

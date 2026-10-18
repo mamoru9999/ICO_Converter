@@ -85,10 +85,21 @@ public class MagickConversionService : IImageConversionService
         var ext = Path.GetExtension(item.InputPath).ToLowerInvariant();
         using var baseImage = LoadSourceMagickImage(item.InputPath, ext);
 
-        // Determine target resolutions (fallback to 48, 256, 512 if empty)
-        var sizes = settings.SelectedSizes.Count > 0
+        if (item.OriginalWidth <= 0 || item.OriginalHeight <= 0)
+        {
+          item.OriginalWidth = (int)baseImage.Width;
+          item.OriginalHeight = (int)baseImage.Height;
+          item.IsAnalyzed = true;
+        }
+
+        // Determine target resolutions:
+        // If settings explicitly specify SelectedSizes (e.g. custom settings or tests), use them;
+        // otherwise use the item's calculated sizes according to the algorithm rule.
+        var sizes = (settings.SelectedSizes != null && settings.SelectedSizes.Count > 0)
                 ? settings.SelectedSizes.OrderBy(s => s).ToList()
-                : new List<int> { 48, 256, 512 };
+                : ((item.CalculatedSizes != null && item.CalculatedSizes.Count > 0)
+                    ? item.CalculatedSizes.OrderBy(s => s).ToList()
+                    : new List<int> { 16, 24, 32, 48, 64, 96, 128, 256, 512 });
 
         // Determine target directory
         string targetDir = settings.DestinationMode == OutputDestinationMode.CustomFolder && !string.IsNullOrWhiteSpace(settings.CustomOutputFolder)
@@ -126,7 +137,6 @@ public class MagickConversionService : IImageConversionService
         else
         {
           // Separate .ico file for each resolution
-          // Create a dedicated folder named by the file name under the target destination
           string outputDir = Path.Combine(targetDir, baseName);
           if (!Directory.Exists(outputDir))
           {

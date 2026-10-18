@@ -8,6 +8,12 @@ public enum ConversionStatus
   Failed
 }
 
+public enum ItemOutputMode
+{
+  Multiple,
+  Single
+}
+
 public enum AspectRatioMode
 {
   /// <summary>
