@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "IcoConverter.App": {
+      "commandName": "Project",
+      "workingDirectory": "C:\\Users\\mamoru\\Dev\\Cache\\VS18",
+      "debugEngines": "managed"
+    }
+  }
+}

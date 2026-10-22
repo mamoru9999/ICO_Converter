@@ -235,8 +235,8 @@ public class MagickConversionService : IImageConversionService
           frame.Resize(fitW, fitH);
 
           var canvas = new MagickImage(MagickColors.Transparent, (uint)targetSize, (uint)targetSize);
-          int posX = ((int)targetSize - (int)fitW) / 2;
-          int posY = ((int)targetSize - (int)fitH) / 2;
+          int posX = (targetSize - (int)fitW) / 2;
+          int posY = (targetSize - (int)fitH) / 2;
 
           canvas.Composite(frame, posX, posY, CompositeOperator.Over);
           frame.Dispose();
@@ -254,8 +254,8 @@ public class MagickConversionService : IImageConversionService
           frame.FilterType = FilterType.Lanczos;
           frame.Resize(cropW, cropH);
 
-          int xOffset = ((int)cropW - (int)targetSize) / 2;
-          int yOffset = ((int)cropH - (int)targetSize) / 2;
+          int xOffset = ((int)cropW - targetSize) / 2;
+          int yOffset = ((int)cropH - targetSize) / 2;
           frame.Crop(new MagickGeometry(xOffset, yOffset, (uint)targetSize, (uint)targetSize));
           frame.ResetPage();
           break;
