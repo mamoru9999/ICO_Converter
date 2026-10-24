@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -8,46 +8,33 @@
     <UseWPF>true</UseWPF>
     <Platforms>x64</Platforms>
     <Title>ICO Converter</Title>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Company>MAMORU9999</Company>
+    <Author>MAMORU9999</Author>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="app.png" />
+    <Resource Include="Resources\**\*" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Resources\app.ico" />
-    <Content Include="Resources\app.png" />
-  </ItemGroup>
-
-
-  <ItemGroup>
-    <None Include="..\..\README.md">
-      <Pack>True</Pack>
-      <PackagePath>\</PackagePath>
-    </None>
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Magick.NET-Q16-x64" Version="15.0.0" />
-    <PackageReference Include="Magick.NET.Core" Version="15.0.0" />
+    <PackageReference Include="Magick.NET-Q16-x64" Version="14.17.1" />
+    <PackageReference Include="Magick.NET.Core" Version="14.17.1" />
     <PackageReference Include="Microsoft.Win32.SystemEvents" Version="10.0.13" />
-  </ItemGroup>
-	
-	<ItemGroup>
 		<PackageReference Include="System.Drawing.Common" Version="10.0.13" />
 	</ItemGroup>
+	
+	<ItemGroup>
+	  <EmbeddedResource Update="Properties\Resources.resx">
+	    <Generator>PublicResXFileCodeGenerator</Generator>
+	    <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+	  </EmbeddedResource>
+	</ItemGroup>
 
-  <ItemGroup>
-    <None Update="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-    <None Update="Resources\app.png">
-      <Pack>True</Pack>
-      <PackagePath>\</PackagePath>
-    </None>
-  </ItemGroup>
-
-</Project>
+	<ItemGroup>
+		<Compile Update="Properties\Resources.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
+	</Project>

@@ -12,7 +12,7 @@
     <Color x:Key="ColorAccentHover">#60A5FA</Color>
     <Color x:Key="ColorAccentPressed">#2563EB</Color>
     <Color x:Key="ColorTextPrimary">#F8FAFC</Color>
-    <Color x:Key="ColorTextSecondary">#94A3B8</Color>
+    <Color x:Key="ColorTextSecondary">#A4B3C8</Color>
     <Color x:Key="ColorTextMuted">#64748B</Color>
 
     <!-- Brushes -->

@@ -194,6 +194,9 @@ public class MainViewModel : INotifyPropertyChanged
 
   public bool CanConvert => !IsConverting && Items.Count > 0;
 
+  // Events
+  public event EventHandler<ConversionSummary>? ConversionCompleted;
+
   // Commands
   public ICommand AddFilesCommand { get; }
   public ICommand AddFolderCommand { get; }
@@ -538,9 +541,18 @@ public class MainViewModel : INotifyPropertyChanged
 
       if (!token.IsCancellationRequested)
       {
-        // Clean up the list, only showing the file(s) that failed to convert
-        var nonFailedItems = Items.Where(i => i.Status != ConversionStatus.Failed).ToList();
-        foreach (var item in nonFailedItems)
+        var failedList = itemsToConvert
+            .Where(i => i.Status == ConversionStatus.Failed)
+            .Select(i => new FailedFileInfo(
+                Path.GetFileName(i.InputPath),
+                i.InputPath,
+                string.IsNullOrWhiteSpace(i.ErrorMessage) ? "Conversion failed" : i.ErrorMessage))
+            .ToList();
+
+        // Remove only the items that succeeded from the queue.
+        // Files that failed to convert are retained in the queue so the user can easily try again.
+        var successfulItems = Items.Where(i => i.Status == ConversionStatus.Success).ToList();
+        foreach (var item in successfulItems)
         {
           Items.Remove(item);
         }
@@ -553,6 +565,19 @@ public class MainViewModel : INotifyPropertyChanged
         StatusMessage = failed > 0
             ? $"Conversion complete: {success} succeeded, {failed} failed (retained in queue)."
             : $"All {success} image(s) converted successfully. Queue cleared.";
+
+        string? destFolder = null;
+        if (DestinationMode == OutputDestinationMode.CustomFolder && !string.IsNullOrWhiteSpace(CustomOutputFolder))
+        {
+          destFolder = CustomOutputFolder;
+        }
+        else if (itemsToConvert.FirstOrDefault(i => !string.IsNullOrEmpty(i.OutputPath)) is { } itemWithOut)
+        {
+          destFolder = Path.GetDirectoryName(itemWithOut.OutputPath);
+        }
+
+        var summary = new ConversionSummary(total, success, failed, failedList, destFolder);
+        ConversionCompleted?.Invoke(this, summary);
       }
       else
       {

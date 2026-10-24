@@ -5,7 +5,7 @@
   <Folder Name="/src/">
     <Project Path="src/IcoConverter.App/IcoConverter.App.csproj">
       <Platform Project="x64" />
-      <Build Solution="Debug|*" Project="false" />
+      <Build Solution="Release|*" />
     </Project>
   </Folder>
 </Solution>

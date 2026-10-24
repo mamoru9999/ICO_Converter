@@ -1,4 +1,4 @@
-﻿<Window x:Class="IcoConverter.App.MainWindow"
+<Window x:Class="IcoConverter.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -7,6 +7,7 @@
         xmlns:models="clr-namespace:IcoConverter.App.Models"
         mc:Ignorable="d"
         Title="Windows ICO Converter"
+        Icon="/Resources/app.ico"
         Height="820" Width="1200"
         MinHeight="660" MinWidth="960"
         WindowStartupLocation="CenterScreen"

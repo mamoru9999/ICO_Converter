@@ -22,7 +22,7 @@ namespace IcoConverter.App.Properties {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Resources {
+    public class Resources {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace IcoConverter.App.Properties {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("IcoConverter.App.Properties.Resources", typeof(Resources).Assembly);
@@ -51,7 +51,7 @@ namespace IcoConverter.App.Properties {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -61,11 +61,21 @@ namespace IcoConverter.App.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Icon app {
+        public static System.Drawing.Bitmap app {
             get {
                 object obj = ResourceManager.GetObject("app", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
+        /// </summary>
+        public static System.Drawing.Icon AppLogo {
+            get {
+                object obj = ResourceManager.GetObject("AppLogo", resourceCulture);
                 return ((System.Drawing.Icon)(obj));
             }
         }
@@ -73,9 +83,9 @@ namespace IcoConverter.App.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap App_Logo {
+        public static System.Drawing.Bitmap BMP {
             get {
-                object obj = ResourceManager.GetObject("App_Logo", resourceCulture);
+                object obj = ResourceManager.GetObject("BMP", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -83,9 +93,9 @@ namespace IcoConverter.App.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap bmp_Logo {
+        public static System.Drawing.Bitmap GIF {
             get {
-                object obj = ResourceManager.GetObject("bmp_Logo", resourceCulture);
+                object obj = ResourceManager.GetObject("GIF", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -93,9 +103,9 @@ namespace IcoConverter.App.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap gif_Logo {
+        public static System.Drawing.Bitmap JPG {
             get {
-                object obj = ResourceManager.GetObject("gif_Logo", resourceCulture);
+                object obj = ResourceManager.GetObject("JPG", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -103,9 +113,9 @@ namespace IcoConverter.App.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap jpg_Logo {
+        public static System.Drawing.Bitmap PNG {
             get {
-                object obj = ResourceManager.GetObject("jpg_Logo", resourceCulture);
+                object obj = ResourceManager.GetObject("PNG", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -113,9 +123,9 @@ namespace IcoConverter.App.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap png_Logo {
+        public static System.Drawing.Bitmap SVG {
             get {
-                object obj = ResourceManager.GetObject("png_Logo", resourceCulture);
+                object obj = ResourceManager.GetObject("SVG", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -123,19 +133,9 @@ namespace IcoConverter.App.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap svg_Logo {
+        public static System.Drawing.Bitmap Webp {
             get {
-                object obj = ResourceManager.GetObject("svg_Logo", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap webp_Logo {
-            get {
-                object obj = ResourceManager.GetObject("webp_Logo", resourceCulture);
+                object obj = ResourceManager.GetObject("Webp", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
