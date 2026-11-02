@@ -1,11 +1,11 @@
 <Solution>
   <Configurations>
+    <BuildType Name="Release" />
     <Platform Name="x64" />
   </Configurations>
   <Folder Name="/src/">
     <Project Path="src/IcoConverter.App/IcoConverter.App.csproj">
       <Platform Project="x64" />
-      <Build Solution="Release|*" />
     </Project>
   </Folder>
 </Solution>
