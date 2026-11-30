@@ -30,7 +30,7 @@ A Windows desktop application converting images into Windows icon files. It uses
 
 The project targets `net9.0-windows`. NuGet dependencies, including Magick.NET, are declared in `IcoConverter.App.csproj`; a separate ImageMagick installation is not required.
 
-## Build with powershell
+## Quick Build
 
 ```powershell
 dotnet publish .\IcoConverter.App.csproj --configuration Release --runtime win-x64 --self-contained true --output .\artifacts\publish\win-x64 -p:PublishReadyToRun=true -p:DebugSymbols=false -p:DebugType=None
