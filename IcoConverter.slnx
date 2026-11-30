@@ -3,8 +3,7 @@
     <BuildType Name="Release" />
     <Platform Name="x64" />
   </Configurations>
-  <Folder Name="/src/">
-    <Project Path="src/IcoConverter.App/IcoConverter.App.csproj">
+    <Project Path="/IcoConverter.App.csproj">
       <Platform Project="x64" />
     </Project>
   </Folder>
