@@ -1,25 +1,30 @@
-## Build and output directories
+# .NET build outputs
 [Bb]in/
 [Oo]bj/
 [Pp]ublish/
-publish/
-[Ll]og/
-[Ll]ogs/
+artifacts/
+PublishProfiles/
+# Visual Studio and IDE user state
 .vs/
+.idea/
+.vscode/
+*.suo
 *.user
 *.userosscache
 *.sln.docstates
 
-## Test results
+# Test results and logs
 TestResults/
 *.trx
+[Ll]og/
+[Ll]ogs/
 
-## Rider / VS Code
-.idea/
-.vscode/
-
-## OS generated
+# Operating system files
 Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# Local release archives and notes
+/ICO Converter.7z
+/Publish.md
