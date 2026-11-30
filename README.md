@@ -40,34 +40,3 @@ dotnet build .\IcoConverter.slnx --configuration Release
 dotnet run --project .\IcoConverter.App.csproj
 ```
 
-Publish a self-contained, single-file Windows x64 build:
-
-```powershell
-dotnet publish .\IcoConverter.App.csproj --configuration Release --runtime win-x64 --self-contained true --output .\artifacts\publish\win-x64 -p:PublishReadyToRun=true -p:DebugSymbols=false -p:DebugType=None
-```
-
-The publish output contains a single `IcoConverter.exe` in `artifacts\publish\win-x64`. Native libraries are bundled and extracted to a temporary directory when the application starts. The executable is large because it includes the .NET runtime, WPF, and ImageMagick.
-
-## Repository structure
-
-```text
-.
-├── IcoConverter.slnx
-├── README.md
-├── LICENSE
-└── src/IcoConverter.App/
-    ├── IcoConverter.App.csproj
-    ├── App.xaml                  # WPF application entry point
-    ├── MainWindow.xaml           # Main application interface
-    ├── Models/                   # Conversion data and settings
-    ├── Services/                 # Image inspection and ICO conversion
-    ├── ViewModels/               # UI state and commands
-    ├── Converters/               # WPF value converters
-    ├── Styles/                   # Application theme resources
-    ├── Properties/               # Application resources
-    └── Resources/                # Icons and format illustrations
-```
-
-## License
-
-This project is licensed under the [MIT License](LICENSE). Third-party dependencies and bundled resources may be subject to their own license terms; consult their respective notices before redistribution.
