@@ -2,9 +2,8 @@
 [Bb]in/
 [Oo]bj/
 [Pp]ublish/
-publish/
 artifacts/
-
+PublishProfiles/
 # Visual Studio and IDE user state
 .vs/
 .idea/
